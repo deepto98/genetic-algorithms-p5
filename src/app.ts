@@ -18,7 +18,7 @@ const sketch = (p: p5) => {
     p.background(220);
     
     // Update physics and draw
-    dot.move();
+    dot.update();
     dot.show();
   };
 };

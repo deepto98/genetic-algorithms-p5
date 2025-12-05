@@ -7,6 +7,7 @@ export class Dot {
   velocity: p5.Vector;
   acceleration: p5.Vector;
   brain: Brain;
+  isDead: boolean;
 
   constructor(p: p5) {
     this.p = p;
@@ -27,10 +28,24 @@ export class Dot {
     if (this.brain.directions.length > this.brain.step) {
       this.acceleration = this.brain.directions[this.brain.step];
       this.brain.step++;
-
+    } else {
+      // kill dot when it runs out of directions to follow 
+      this.isDead = true;
     }
+
     this.velocity.add(this.acceleration);
     this.velocity.limit(5);
     this.position.add(this.velocity);
+  }
+
+  update(): void {
+    //Check if live
+    if (!this.isDead) {
+      // kill dot if outside window
+      this.move();
+      if (this.position.x < 2 || this.position.y < 2 || this.position.x > this.p.width - 2 || this.position.y > this.p.height - 2) {
+        this.isDead = true;
+      }
+    }
   }
 }
