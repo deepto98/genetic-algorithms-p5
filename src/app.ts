@@ -1,23 +1,27 @@
-import P5 from 'p5';
-// import "p5/lib/addons/p5.sound";	// Include if needed
+import p5 from "p5";
+import { Dot } from "./Dot";
 
-// Creating the sketch itself
-const sketch = (p5: P5) => {
-  // The sketch setup method
-  p5.setup = () => {
-    // Creating and positioning the canvas
-    const canvas = p5.createCanvas(500, 200);
-    canvas.parent('app');
+// The sketch function defines the p5 scope (p)
+const sketch = (p: p5) => {
+  let dot: Dot;
 
-    // Configuring the canvas
+  p.setup = () => {
+    // Create a canvas for the simulation
+    p.createCanvas(800, 600);
+    
+    // Create a new Dot, passing the p5 instance
+    dot = new Dot(p);
   };
 
-  // The sketch draw method
-  p5.draw = () => {
-    p5.background(220);
-
-    // DEMO: Let the circle instances draw themselves
+  p.draw = () => {
+    // Clear background
+    p.background(220);
+    
+    // Update physics and draw
+    dot.move();
+    dot.show();
   };
 };
 
-new P5(sketch);
+// Initialize the p5 instance with the sketch
+new p5(sketch);
