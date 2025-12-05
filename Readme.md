@@ -1,1 +1,1 @@
-  
+  Experiment 1: In branch 1, play with array size, more the dimensions, more the directions dot moves in

@@ -1,25 +1,26 @@
 import p5 from "p5";
 import { Dot } from "./Dot";
+import { Population } from "./Population";
 
 // The sketch function defines the p5 scope (p)
 const sketch = (p: p5) => {
-  let dot: Dot;
+  let population: Population;
 
   p.setup = () => {
     // Create a canvas for the simulation
-    p.createCanvas(800, 600);
-    
+    p.createCanvas(800, 800);
+
     // Create a new Dot, passing the p5 instance
-    dot = new Dot(p);
+    population = new Population(p, 100);
   };
 
   p.draw = () => {
     // Clear background
     p.background(220);
-    
+
     // Update physics and draw
-    dot.update();
-    dot.show();
+    population.update();
+    population.show();
   };
 };
 
