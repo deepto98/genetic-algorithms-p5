@@ -12,7 +12,7 @@ export class Dot {
   constructor(p: p5) {
     this.p = p;
     this.brain = new Brain(p, 400);
-    this.position = p.createVector(p.width / 2, p.height / 2);
+    this.position = p.createVector(p.width / 2, p.height - 10); //dots start from bottom
     this.velocity = p.createVector(0, 0);
     this.acceleration = p.createVector(0, 0);
   }
