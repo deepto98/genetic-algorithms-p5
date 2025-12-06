@@ -1,5 +1,6 @@
 import p5 from 'p5';
 import { Brain } from './Brain';
+import { Goal } from './Goal';
 
 export class Dot {
   p: p5;
@@ -8,6 +9,7 @@ export class Dot {
   acceleration: p5.Vector;
   brain: Brain;
   isDead: boolean;
+  fitness: number = 0;
 
   constructor(p: p5) {
     this.p = p;
@@ -47,5 +49,12 @@ export class Dot {
         this.isDead = true;
       }
     }
+  }
+
+  calculateFitness(goal: Goal): void {
+    // Dots closer to goal have higher fitness
+    const distanceFromGoal = this.p.dist(this.position.x, this.position.y, goal.position.x, goal.position.y)
+    this.fitness = 1 / (distanceFromGoal * distanceFromGoal); //squaring imcreases the fitness as the dot gets closer to goal
+
   }
 }
